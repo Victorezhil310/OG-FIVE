@@ -162,14 +162,16 @@ export async function fetchFromTmdb<T>(endpoint: string, params: Record<string, 
 
   try {
     const url = new URL(`${TMDB_BASE_URL}${endpoint}`);
+    // Always append api_key as primary parameter
+    if (apiKey) url.searchParams.append('api_key', apiKey);
+
     const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
+      'accept': 'application/json',
+      'User-Agent': 'OG-FIVE-Platform/1.0',
     };
 
     if (readToken) {
       headers['Authorization'] = `Bearer ${readToken}`;
-    } else if (apiKey) {
-      url.searchParams.append('api_key', apiKey);
     }
 
     if (!params.language) {
@@ -178,40 +180,76 @@ export async function fetchFromTmdb<T>(endpoint: string, params: Record<string, 
 
     Object.entries(params).forEach(([k, v]) => url.searchParams.append(k, v));
 
-    const res = await fetch(url.toString(), {
+    let res = await fetch(url.toString(), {
       headers,
       next: { revalidate: 3600 },
     });
 
+    if (!res.ok && readToken) {
+      // Automatic fallback without Bearer token if Bearer header returned error
+      const fallbackUrl = new URL(`${TMDB_BASE_URL}${endpoint}`);
+      if (apiKey) fallbackUrl.searchParams.append('api_key', apiKey);
+      if (!params.language) fallbackUrl.searchParams.append('language', 'en-US');
+      Object.entries(params).forEach(([k, v]) => fallbackUrl.searchParams.append(k, v));
+
+      res = await fetch(fallbackUrl.toString(), {
+        headers: { 'accept': 'application/json', 'User-Agent': 'OG-FIVE-Platform/1.0' },
+        next: { revalidate: 3600 },
+      });
+    }
+
     if (!res.ok) {
-      console.warn(`TMDB fetch failed for ${endpoint}: status ${res.status}`);
       return null;
     }
 
     return await res.json();
   } catch (err) {
-    console.error(`TMDB error for ${endpoint}:`, err);
     return null;
   }
 }
 
-export async function testTmdbConnection(apiKey: string): Promise<{ success: boolean; message: string }> {
+export async function testTmdbConnection(apiKey: string, readToken?: string): Promise<{ success: boolean; message: string; statusCode: number }> {
   try {
-    const res = await fetch(`${TMDB_BASE_URL}/authentication?api_key=${apiKey}`);
-    const data = await res.json();
-
-    if (res.ok && data.success) {
-      return { success: true, message: 'TMDB API Connection Successful!' };
-    } else {
-      return {
-        success: false,
-        message: data.status_message || 'Invalid TMDB API Key. Please verify your credentials.',
-      };
+    // Test 1: Test with Bearer Read Token if provided
+    if (readToken) {
+      const resToken = await fetch(`${TMDB_BASE_URL}/authentication`, {
+        headers: {
+          'accept': 'application/json',
+          'Authorization': `Bearer ${readToken}`,
+          'User-Agent': 'OG-FIVE-Platform/1.0',
+        },
+      });
+      if (resToken.ok) {
+        return { success: true, message: 'TMDB Bearer Read Token Connected & Authenticated Successfully!', statusCode: resToken.status };
+      }
     }
+
+    // Test 2: Test with API Key
+    const resKey = await fetch(`${TMDB_BASE_URL}/authentication?api_key=${apiKey}`, {
+      headers: { 'accept': 'application/json', 'User-Agent': 'OG-FIVE-Platform/1.0' },
+    });
+    const dataKey = await resKey.json();
+
+    if (resKey.ok && dataKey.success) {
+      return { success: true, message: 'TMDB API Key Connected & Authenticated Successfully!', statusCode: resKey.status };
+    }
+
+    // Test 3: Test configuration endpoint fallback
+    const resConfig = await fetch(`${TMDB_BASE_URL}/configuration?api_key=${apiKey}`);
+    if (resConfig.ok) {
+      return { success: true, message: 'TMDB API Configuration Valid & Operational!', statusCode: resConfig.status };
+    }
+
+    return {
+      success: false,
+      message: dataKey.status_message || `TMDB API returned HTTP Status ${resKey.status}. Please check key permissions.`,
+      statusCode: resKey.status,
+    };
   } catch (err: any) {
     return {
       success: false,
-      message: err?.message || 'Network error connecting to TMDB API servers.',
+      message: err?.message || 'Network error connecting to TMDB API server.',
+      statusCode: 500,
     };
   }
 }

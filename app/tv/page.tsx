@@ -2,18 +2,20 @@ import React from 'react';
 import MediaCard from '@/components/MediaCard';
 import AdBanner from '@/components/AdBanner';
 import { getPopularTV, getTopRatedTV, getAiringTodayTV } from '@/lib/tmdb';
-import { Tv } from 'lucide-react';
+import { getPopularTvmazeShows } from '@/lib/tvmaze';
+import { Tv, Sparkles } from 'lucide-react';
 
 export const revalidate = 3600;
 
 export default async function TVSeriesPage() {
-  const [popular, topRated, airingToday] = await Promise.all([
+  const [popular, topRated, airingToday, tvmazeShows] = await Promise.all([
     getPopularTV(),
     getTopRatedTV(),
     getAiringTodayTV(),
+    getPopularTvmazeShows(0),
   ]);
 
-  const allSeries = [...popular, ...topRated, ...airingToday];
+  const allSeries = [...popular, ...topRated, ...airingToday, ...tvmazeShows];
   const uniqueSeries = Array.from(new Map(allSeries.map((s) => [s.id, s])).values());
 
   return (
@@ -24,9 +26,11 @@ export default async function TVSeriesPage() {
             <Tv className="w-5 h-5 text-cyan-400" />
           </div>
           <div>
-            <h1 className="text-2xl font-extrabold text-white">TV Series & Shows</h1>
+            <h1 className="text-2xl font-extrabold text-white flex items-center gap-2">
+              TV Series Catalog <span className="text-xs bg-cyan-950 text-cyan-300 font-bold px-2 py-0.5 rounded border border-cyan-800">TMDB + TVmaze</span>
+            </h1>
             <p className="text-xs text-gray-400 mt-0.5">
-              Discover binge-worthy television series, anime, and mini-series across all seasons.
+              Discover television series, anime, and mini-series powered by TMDB & TVmaze public catalog.
             </p>
           </div>
         </div>
