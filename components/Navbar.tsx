@@ -39,7 +39,7 @@ export default function Navbar() {
           </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-xl tracking-wider text-white flex items-center gap-1">
-              OGI<span className="text-red-500 text-xs font-semibold px-1.5 py-0.5 rounded bg-red-500/10 border border-red-500/20">PRO</span>
+              OG FIVE<span className="text-red-500 text-xs font-semibold px-1.5 py-0.5 rounded bg-red-500/10 border border-red-500/20">PRO</span>
             </span>
             <span className="text-[10px] text-gray-400 tracking-tight hidden sm:inline">DISCOVERY PLATFORM</span>
           </div>

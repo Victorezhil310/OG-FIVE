@@ -3,6 +3,7 @@ import HeroBanner from '@/components/HeroBanner';
 import MediaCard from '@/components/MediaCard';
 import AdBanner from '@/components/AdBanner';
 import TmdbSetupBanner from '@/components/TmdbSetupBanner';
+import CollectionsHub from '@/components/CollectionsHub';
 import { getTrending, getPopularMovies, getPopularTV, getTopRatedMovies, getUpcomingMovies } from '@/lib/tmdb';
 import { Flame, Film, Tv, Star, Calendar, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -98,6 +99,9 @@ export default async function HomePage() {
 
       {/* Mid Page Ad */}
       <AdBanner placement="inline" />
+
+      {/* Studios & Networks Collections Hub */}
+      <CollectionsHub />
 
       {/* Section 4: Top Rated Movies */}
       <section className="space-y-4">
