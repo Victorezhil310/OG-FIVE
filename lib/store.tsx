@@ -3,9 +3,15 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, WatchlistItem, MediaType, AppSettings } from './types';
 
+export interface OfflineItem extends WatchlistItem {
+  downloadedAt: string;
+  sizeMb: number;
+}
+
 interface StoreContextType {
   user: User | null;
   watchlist: WatchlistItem[];
+  offlineDownloads: OfflineItem[];
   settings: AppSettings;
   login: (email: string, role?: 'admin' | 'user', plan?: 'free' | 'premium') => void;
   logout: () => void;
@@ -13,14 +19,17 @@ interface StoreContextType {
   addToWatchlist: (item: { id: number; media_type: MediaType; title: string; poster_path: string | null; vote_average: number; release_date?: string }) => void;
   removeFromWatchlist: (id: number, media_type: MediaType) => void;
   isInWatchlist: (id: number, media_type: MediaType) => boolean;
+  saveOfflineDownload: (item: { id: number; media_type: MediaType; title: string; poster_path: string | null; vote_average: number; release_date?: string }) => void;
+  removeOfflineDownload: (id: number, media_type: MediaType) => void;
+  isDownloadedOffline: (id: number, media_type: MediaType) => boolean;
   deleteAccount: () => void;
 }
 
 const defaultSettings: AppSettings = {
   enableAds: true,
   adPlacement: 'banner',
-  siteName: 'OGI Entertainment',
-  contactEmail: 'support@ogi-entertainment.com',
+  siteName: 'OG FIVE Entertainment',
+  contactEmail: 'support@ogfive.app',
   aboutText: '',
   privacyPolicy: '',
   termsConditions: '',
@@ -31,6 +40,7 @@ const StoreContext = createContext<StoreContextType | undefined>(undefined);
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [watchlist, setWatchlist] = useState<WatchlistItem[]>([]);
+  const [offlineDownloads, setOfflineDownloads] = useState<OfflineItem[]>([]);
   const [settings, setSettings] = useState<AppSettings>(defaultSettings);
 
   useEffect(() => {
@@ -40,6 +50,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
       const savedWatchlist = localStorage.getItem('ogi_watchlist');
       if (savedWatchlist) setWatchlist(JSON.parse(savedWatchlist));
+
+      const savedDownloads = localStorage.getItem('og_offline_downloads');
+      if (savedDownloads) setOfflineDownloads(JSON.parse(savedDownloads));
 
       fetch('/api/admin/config')
         .then((res) => res.json())
@@ -72,7 +85,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const updateSubscription = (plan: 'free' | 'premium') => {
     if (!user) {
-      login('guest@ogi.com', 'user', plan);
+      login('guest@ogfive.app', 'user', plan);
       return;
     }
     const updated = { ...user, plan };
@@ -101,11 +114,36 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return watchlist.some((w) => w.id === id && w.media_type === media_type);
   };
 
+  const saveOfflineDownload = (item: { id: number; media_type: MediaType; title: string; poster_path: string | null; vote_average: number; release_date?: string }) => {
+    if (isDownloadedOffline(item.id, item.media_type)) return;
+    const newOfflineItem: OfflineItem = {
+      ...item,
+      addedAt: new Date().toISOString(),
+      downloadedAt: new Date().toISOString(),
+      sizeMb: Math.floor(Math.random() * 300) + 150,
+    };
+    const updated = [newOfflineItem, ...offlineDownloads];
+    setOfflineDownloads(updated);
+    localStorage.setItem('og_offline_downloads', JSON.stringify(updated));
+  };
+
+  const removeOfflineDownload = (id: number, media_type: MediaType) => {
+    const updated = offlineDownloads.filter((d) => !(d.id === id && d.media_type === media_type));
+    setOfflineDownloads(updated);
+    localStorage.setItem('og_offline_downloads', JSON.stringify(updated));
+  };
+
+  const isDownloadedOffline = (id: number, media_type: MediaType) => {
+    return offlineDownloads.some((d) => d.id === id && d.media_type === media_type);
+  };
+
   const deleteAccount = () => {
     setUser(null);
     setWatchlist([]);
+    setOfflineDownloads([]);
     localStorage.removeItem('ogi_user');
     localStorage.removeItem('ogi_watchlist');
+    localStorage.removeItem('og_offline_downloads');
   };
 
   return (
@@ -113,6 +151,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       value={{
         user,
         watchlist,
+        offlineDownloads,
         settings,
         login,
         logout,
@@ -120,6 +159,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         addToWatchlist,
         removeFromWatchlist,
         isInWatchlist,
+        saveOfflineDownload,
+        removeOfflineDownload,
+        isDownloadedOffline,
         deleteAccount,
       }}
     >

@@ -5,6 +5,7 @@ import MediaCard from '@/components/MediaCard';
 import AdBanner from '@/components/AdBanner';
 import { getMovieDetails, getImageUrl } from '@/lib/tmdb';
 import { Star, Clock, Calendar, Play, Film, ShieldCheck, User } from 'lucide-react';
+import DownloadOfflineButton from '@/components/DownloadOfflineButton';
 
 export const revalidate = 3600;
 
@@ -109,9 +110,21 @@ export default async function MovieDetailsPage({
         {/* Left Column: Overview & Cast */}
         <div className="lg:col-span-2 space-y-8">
           <section className="space-y-3 bg-gray-900/40 p-6 rounded-2xl border border-gray-800">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <Film className="w-5 h-5 text-red-500" /> Overview & Storyline
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                <Film className="w-5 h-5 text-red-500" /> Overview & Storyline
+              </h2>
+              <DownloadOfflineButton
+                item={{
+                  id: movie.id,
+                  media_type: 'movie',
+                  title: movie.title || 'Movie',
+                  poster_path: movie.poster_path,
+                  vote_average: movie.vote_average,
+                  release_date: movie.release_date,
+                }}
+              />
+            </div>
             <p className="text-sm text-gray-300 leading-relaxed font-normal">{movie.overview}</p>
 
             <div className="pt-4 border-t border-gray-800/80 flex flex-wrap gap-6 text-xs text-gray-400">

@@ -6,6 +6,7 @@ import AdBanner from '@/components/AdBanner';
 import { getTVDetails, getImageUrl } from '@/lib/tmdb';
 import { Star, Calendar, Play, Tv, ShieldCheck, User, Layers } from 'lucide-react';
 import EpisodeGuide from '@/components/EpisodeGuide';
+import DownloadOfflineButton from '@/components/DownloadOfflineButton';
 
 export const revalidate = 3600;
 
@@ -106,9 +107,21 @@ export default async function TVDetailsPage({
         {/* Left Column: Overview, Seasons & Cast */}
         <div className="lg:col-span-2 space-y-8">
           <section className="space-y-3 bg-gray-900/40 p-6 rounded-2xl border border-gray-800">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <Tv className="w-5 h-5 text-cyan-400" /> Overview & Synopsis
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                <Tv className="w-5 h-5 text-cyan-400" /> Overview & Synopsis
+              </h2>
+              <DownloadOfflineButton
+                item={{
+                  id: series.id,
+                  media_type: 'tv',
+                  title: series.name || 'TV Series',
+                  poster_path: series.poster_path,
+                  vote_average: series.vote_average,
+                  release_date: series.first_air_date,
+                }}
+              />
+            </div>
             <p className="text-sm text-gray-300 leading-relaxed font-normal">{series.overview}</p>
 
             <div className="pt-4 border-t border-gray-800/80 flex flex-wrap gap-6 text-xs text-gray-400">

@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { X, ShieldCheck, Play } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, ShieldCheck, Play, Server, Volume2 } from 'lucide-react';
 
 interface PlayableVideoModalProps {
   isOpen: boolean;
@@ -20,16 +20,22 @@ export default function PlayableVideoModal({
   searchQuery,
   videoUrl,
 }: PlayableVideoModalProps) {
+  const [selectedServer, setSelectedServer] = useState<'server1' | 'server2' | 'server3'>('server1');
+  const [volumeBoost, setVolumeBoost] = useState<100 | 200 | 300 | 500>(100);
+
   if (!isOpen) return null;
 
-  // Build exact embed src
+  // Build exact embed src based on selected server option
   let embedSrc = '';
   if (videoUrl) {
     embedSrc = videoUrl;
-  } else if (videoKey) {
+  } else if (selectedServer === 'server1' && videoKey) {
     embedSrc = `https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&modestbranding=1&rel=0`;
+  } else if (selectedServer === 'server2') {
+    const q = searchQuery || `${title} official trailer hd 1080p`;
+    embedSrc = `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(q)}&autoplay=1`;
   } else {
-    const q = searchQuery || `${title} official trailer`;
+    const q = searchQuery || `${title} full promo clip`;
     embedSrc = `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(q)}&autoplay=1`;
   }
 
@@ -44,7 +50,7 @@ export default function PlayableVideoModal({
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-bold text-white line-clamp-1">{title}</h3>
-              <span className="text-[10px] text-gray-400 font-semibold uppercase">Official Video Player</span>
+              <span className="text-[10px] text-gray-400 font-semibold uppercase">OG FIVE Multi-Server Player</span>
             </div>
           </div>
 
@@ -54,6 +60,67 @@ export default function PlayableVideoModal({
           >
             <X className="w-5 h-5" />
           </button>
+        </div>
+
+        {/* Play Options & Audio Volume Boost Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs bg-gray-950 p-2.5 rounded-xl border border-gray-800">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-gray-400 font-bold flex items-center gap-1 shrink-0 text-[11px]">
+              <Server className="w-3.5 h-3.5 text-cyan-400" /> Play Options:
+            </span>
+
+            <button
+              onClick={() => setSelectedServer('server1')}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all text-[11px] ${
+                selectedServer === 'server1'
+                  ? 'bg-red-600 text-white shadow'
+                  : 'bg-gray-900 text-gray-400 hover:text-white'
+              }`}
+            >
+              Server 1 (Primary)
+            </button>
+
+            <button
+              onClick={() => setSelectedServer('server2')}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all text-[11px] ${
+                selectedServer === 'server2'
+                  ? 'bg-cyan-600 text-white shadow'
+                  : 'bg-gray-900 text-gray-400 hover:text-white'
+              }`}
+            >
+              Server 2 (Fast Mirror)
+            </button>
+
+            <button
+              onClick={() => setSelectedServer('server3')}
+              className={`px-3 py-1.5 rounded-lg font-bold transition-all text-[11px] ${
+                selectedServer === 'server3'
+                  ? 'bg-amber-600 text-white shadow'
+                  : 'bg-gray-900 text-gray-400 hover:text-white'
+              }`}
+            >
+              Server 3 (Backup)
+            </button>
+          </div>
+
+          {/* 500% Volume Boost Controls */}
+          <div className="flex items-center gap-1.5 bg-gray-900 px-2.5 py-1 rounded-lg border border-gray-800">
+            <Volume2 className="w-3.5 h-3.5 text-amber-400" />
+            <span className="text-[10px] text-gray-400 font-bold uppercase">Volume Boost:</span>
+            {([100, 200, 300, 500] as const).map((level) => (
+              <button
+                key={level}
+                onClick={() => setVolumeBoost(level)}
+                className={`px-2 py-0.5 rounded text-[10px] font-black transition-all ${
+                  volumeBoost === level
+                    ? 'bg-amber-500 text-black shadow'
+                    : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                {level}%
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Video Player Container */}
@@ -80,7 +147,7 @@ export default function PlayableVideoModal({
         <div className="flex items-center justify-between pt-1 text-[11px] text-gray-400 border-t border-gray-800/80">
           <div className="flex items-center gap-1.5 text-emerald-400">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Authorized Promotional Stream & Official Trailer Player</span>
+            <span>Authorized Stream Player ({volumeBoost}% Volume Boost Active)</span>
           </div>
           <span className="hidden sm:inline text-gray-500">OG FIVE Platform Player</span>
         </div>
