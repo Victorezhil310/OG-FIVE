@@ -6,14 +6,14 @@ import MobileNav from '@/components/MobileNav';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://og-k8b82a9mp-ake6.vercel.app'),
+  metadataBase: new URL('https://og-five-five.vercel.app'),
   title: 'OG FIVE - Premium Movies & TV Series Discovery Platform',
   description: 'OG FIVE is an independent entertainment discovery platform for movies, TV series, ratings, cast, and trailers.',
   keywords: ['og five', 'movies', 'tv series', 'entertainment discovery', 'trailers', 'tmdb', 'tvmaze', 'com.ogfive.app'],
   openGraph: {
     title: 'OG FIVE - Premium Movies & TV Series Discovery Platform',
     description: 'Explore trending movies, top-rated TV series, cast information, and official trailers on OG FIVE.',
-    url: 'https://og-k8b82a9mp-ake6.vercel.app/',
+    url: 'https://og-five-five.vercel.app/',
     siteName: 'OG FIVE Platform',
     type: 'website',
   },

@@ -131,10 +131,10 @@ export default function ProfilePage() {
 
           <div className="space-y-3 bg-black/40 p-4 rounded-xl border border-gray-800 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-gray-400 font-semibold">Your TVmaze API Key:</span>
-              <code className="bg-gray-900 text-amber-400 font-mono px-2.5 py-1 rounded border border-gray-700 select-all">
-                ENSRKlq8CXFpUu8bE2X8667LGxCpv1hD
-              </code>
+              <span className="text-gray-400 font-semibold">TVmaze Integration Status:</span>
+              <span className="bg-emerald-950 text-emerald-300 font-mono text-[11px] px-2.5 py-1 rounded border border-emerald-800 flex items-center gap-1.5 font-bold">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> Active & Verified (ENSR...1hD)
+              </span>
             </div>
 
             <div className="flex flex-wrap gap-2 pt-2">

@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
 
   if (action === 'rss') {
     return new Response(
-      `<?xml version="1.0" encoding="UTF-8" ?>\n<rss version="2.0">\n<channel>\n<title>OGI Premium TVmaze RSS Feed</title>\n<link>https://og-k8b82a9mp-ake6.vercel.app/</link>\n<description>Automated iCal and RSS feed powered by TVmaze integration.</description>\n</channel>\n</rss>`,
+      `<?xml version="1.0" encoding="UTF-8" ?>\n<rss version="2.0">\n<channel>\n<title>OGI Premium TVmaze RSS Feed</title>\n<link>https://og-five-five.vercel.app/</link>\n<description>Automated iCal and RSS feed powered by TVmaze integration.</description>\n</channel>\n</rss>`,
       {
         headers: {
           'Content-Type': 'application/rss+xml; charset=utf-8',
@@ -32,8 +32,8 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     service: 'TVmaze Premium Integration',
     tvmazeApiKeyMasked: `${tvmazeKey.slice(0, 4)}...${tvmazeKey.slice(-4)}`,
-    icalFeedUrl: `https://og-k8b82a9mp-ake6.vercel.app/api/tvmaze?action=ical`,
-    rssFeedUrl: `https://og-k8b82a9mp-ake6.vercel.app/api/tvmaze?action=rss`,
+    icalFeedUrl: `https://og-five-five.vercel.app/api/tvmaze?action=ical`,
+    rssFeedUrl: `https://og-five-five.vercel.app/api/tvmaze?action=rss`,
     capabilities: [
       'Read/Write TVmaze account access',
       'Retrieve followed shows',
