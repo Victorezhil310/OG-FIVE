@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "871882377426",
+    "project_id": "og-five",
+    "storage_bucket": "og-five.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871882377426:android:db871b8f4356969213050b",
+        "android_client_info": {
+          "package_name": "com.ogfive.entertainment"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1RCU9prf0XT2HJgwXavS_wQnFp7cuNTo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
