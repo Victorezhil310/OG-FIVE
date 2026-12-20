@@ -5,6 +5,46 @@ export interface Genre {
   name: string;
 }
 
+export interface SubtitleTrack {
+  id: string;
+  lang: string;
+  label: string;
+  url: string;
+}
+
+export interface AudioTrack {
+  id: string;
+  lang: string;
+  label: string;
+  url?: string;
+}
+
+export interface VideoAsset {
+  id: string;
+  title: string;
+  hlsUrl?: string;
+  mp4Url?: string;
+  durationSeconds: number;
+  qualityResolutions?: Array<{ label: string; url: string }>;
+  subtitles?: SubtitleTrack[];
+  audioTracks?: AudioTrack[];
+  skipIntro?: { startSeconds: number; endSeconds: number };
+  skipRecap?: { startSeconds: number; endSeconds: number };
+}
+
+export interface WatchHistoryItem {
+  id: string;
+  userId: string;
+  mediaId: number;
+  mediaType: MediaType;
+  title: string;
+  posterPath: string | null;
+  backdropPath: string | null;
+  lastPositionSeconds: number;
+  durationSeconds: number;
+  updatedAt: string;
+}
+
 export interface MediaItem {
   id: number;
   title?: string;
@@ -27,6 +67,8 @@ export interface MediaItem {
   number_of_episodes?: number;
   tagline?: string;
   status?: string;
+  streamUrl?: string;
+  videoAsset?: VideoAsset;
 }
 
 export interface CastMember {
@@ -62,6 +104,8 @@ export interface Episode {
   still_path: string | null;
   vote_average: number;
   runtime?: number;
+  streamUrl?: string;
+  videoAsset?: VideoAsset;
 }
 
 export interface Season {

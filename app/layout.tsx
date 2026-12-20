@@ -7,14 +7,14 @@ import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://og-five-five.vercel.app'),
-  title: 'OG FIVE - Premium Movies & TV Series Discovery Platform',
-  description: 'OG FIVE is an independent entertainment discovery platform for movies, TV series, ratings, cast, and trailers.',
-  keywords: ['og five', 'movies', 'tv series', 'entertainment discovery', 'trailers', 'tmdb', 'tvmaze', 'com.ogfive.entertainment'],
+  title: 'OG — Premium OTT Streaming & Entertainment Platform',
+  description: 'OG is a premium OTT movie and TV series streaming platform featuring licensed streaming, adaptive video playback, and ad-free subscriptions.',
+  keywords: ['og', 'ott platform', 'movies', 'tv series', 'streaming', 'hls player', 'tmdb', 'tvmaze', 'com.og.entertainment'],
   openGraph: {
-    title: 'OG FIVE - Premium Movies & TV Series Discovery Platform',
-    description: 'Explore trending movies, top-rated TV series, cast information, and official trailers on OG FIVE.',
+    title: 'OG — Premium OTT Streaming & Entertainment Platform',
+    description: 'Watch movies, complete TV series episodes, trailers, and continue watching across all devices on OG.',
     url: 'https://og-five-five.vercel.app/',
-    siteName: 'OG FIVE Platform',
+    siteName: 'OG Platform',
     type: 'website',
   },
 };

@@ -4,6 +4,7 @@ import MediaCard from '@/components/MediaCard';
 import AdBanner from '@/components/AdBanner';
 import TmdbSetupBanner from '@/components/TmdbSetupBanner';
 import CollectionsHub from '@/components/CollectionsHub';
+import ContinueWatchingSection from '@/components/ContinueWatchingSection';
 import { getTrending, getPopularMovies, getPopularTV, getTopRatedMovies, getUpcomingMovies } from '@/lib/tmdb';
 import { Flame, Film, Tv, Star, Calendar, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -27,6 +28,9 @@ export default async function HomePage() {
 
       {/* Hero Section */}
       {heroItem && <HeroBanner item={heroItem} />}
+
+      {/* Continue Watching Section */}
+      <ContinueWatchingSection />
 
       {/* Ad Placement */}
       <AdBanner placement="banner" />

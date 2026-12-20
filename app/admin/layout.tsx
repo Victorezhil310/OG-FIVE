@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useStore } from '@/lib/store';
-import { ShieldAlert, Key, Users, Settings, LayoutDashboard, ArrowLeft, Lock, CheckCircle2 } from 'lucide-react';
+import { ShieldAlert, Key, Users, Settings, LayoutDashboard, ArrowLeft, Lock, CheckCircle2, Film } from 'lucide-react';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -104,6 +104,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const navs = [
     { href: '/admin', label: 'Overview', icon: LayoutDashboard },
+    { href: '/admin/videos', label: 'Video Uploads & CMS', icon: Film },
     { href: '/admin/tmdb', label: 'TMDB API Credentials', icon: Key },
     { href: '/admin/users', label: 'User Management', icon: Users },
     { href: '/admin/settings', label: 'App Settings & Legal', icon: Settings },

@@ -1,8 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
-import { getMovieDetails, getTVDetails, getImageUrl } from '@/lib/tmdb';
+import { getMovieDetails, getTVDetails } from '@/lib/tmdb';
+import OttVideoPlayer from '@/components/OttVideoPlayer';
 import EpisodeGuide from '@/components/EpisodeGuide';
-import { Star, Play, ArrowLeft, ShieldCheck, Film, Tv } from 'lucide-react';
+import { Star, Play, ArrowLeft, ShieldCheck } from 'lucide-react';
 
 export const revalidate = 3600;
 
@@ -13,9 +14,10 @@ export default async function DirectPlayPage({
 }) {
   const { type, id } = await params;
   const isMovie = type === 'movie';
+  const mediaId = Number(id);
   const media = isMovie
-    ? await getMovieDetails(Number(id))
-    : await getTVDetails(Number(id));
+    ? await getMovieDetails(mediaId)
+    : await getTVDetails(mediaId);
 
   if (!media) {
     return (
@@ -30,7 +32,6 @@ export default async function DirectPlayPage({
   }
 
   const title = media.title || media.name || 'Stream Title';
-  const trailerKey = media.trailers?.[0]?.key || 'YoHD9XEInc0';
   const releaseYear = media.release_date || media.first_air_date ? new Date(media.release_date || media.first_air_date || '').getFullYear() : 'N/A';
 
   return (
@@ -45,27 +46,25 @@ export default async function DirectPlayPage({
         </Link>
 
         <span className="text-xs font-bold text-red-500 uppercase tracking-widest flex items-center gap-1.5 bg-red-950/60 border border-red-800/60 px-3 py-1 rounded-full">
-          <Play className="w-3.5 h-3.5 fill-red-500" /> OG FIVE Cinema Player
+          <Play className="w-3.5 h-3.5 fill-red-500" /> OG OTT Adaptive Stream Player
         </span>
       </div>
 
-      {/* Main Fullscreen Video Player */}
+      {/* Main Fullscreen Adaptive Video Player */}
       <div className="space-y-3">
-        <div className="aspect-video w-full rounded-2xl overflow-hidden bg-black border-2 border-red-600/30 shadow-2xl relative">
-          <iframe
-            src={media.trailers?.[0]?.key ? `https://www.youtube-nocookie.com/embed/${media.trailers[0].key}?autoplay=1&modestbranding=1` : `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(title + ' official trailer')}&autoplay=1`}
-            title={`${title} Player`}
-            className="w-full h-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
+        <OttVideoPlayer
+          title={title}
+          mediaId={mediaId}
+          mediaType={isMovie ? 'movie' : 'tv'}
+          posterPath={media.poster_path}
+          backdropPath={media.backdrop_path}
+        />
 
         <div className="flex items-center justify-between text-xs text-gray-400 px-2">
           <div className="flex items-center gap-2 text-emerald-400 font-semibold">
             <ShieldCheck className="w-4 h-4 text-emerald-400" /> Authorized Stream Player
           </div>
-          <span>Package: com.ogfive.app</span>
+          <span>Package: com.og.entertainment</span>
         </div>
       </div>
 
