@@ -1,0 +1,85 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useStore } from '@/lib/store';
+import { ShieldAlert, Key, Users, Settings, LayoutDashboard, ArrowLeft } from 'lucide-react';
+
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user } = useStore();
+
+  if (user?.role !== 'admin') {
+    return (
+      <div className="py-20 text-center max-w-md mx-auto space-y-4">
+        <ShieldAlert className="w-12 h-12 text-red-500 mx-auto" />
+        <h2 className="text-2xl font-black text-white">Admin Access Restricted</h2>
+        <p className="text-xs text-gray-400">
+          Only authorized administrators can access this area. Please sign in with administrator credentials.
+        </p>
+        <button
+          onClick={() => router.push('/login')}
+          className="bg-red-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow"
+        >
+          Sign In as Admin
+        </button>
+      </div>
+    );
+  }
+
+  const navs = [
+    { href: '/admin', label: 'Overview', icon: LayoutDashboard },
+    { href: '/admin/tmdb', label: 'TMDB API Credentials', icon: Key },
+    { href: '/admin/users', label: 'User Management', icon: Users },
+    { href: '/admin/settings', label: 'App Settings & Legal', icon: Settings },
+  ];
+
+  return (
+    <div className="space-y-6">
+      {/* Admin Top Header */}
+      <div className="bg-gradient-to-r from-cyan-950/80 via-gray-900 to-gray-950 border border-cyan-800/50 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-cyan-600 text-white flex items-center justify-center font-black">
+            <ShieldAlert className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="text-lg font-black text-white">OGI Admin Dashboard</h1>
+            <p className="text-xs text-cyan-300">Platform Control, TMDB API Configuration & Monetization</p>
+          </div>
+        </div>
+
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 text-xs text-gray-300 hover:text-white bg-gray-900 border border-gray-800 px-3 py-2 rounded-xl transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to Main App
+        </Link>
+      </div>
+
+      {/* Admin Sub Navigation Tabs */}
+      <div className="flex flex-wrap gap-2 border-b border-gray-800 pb-3">
+        {navs.map((nav) => {
+          const isActive = pathname === nav.href;
+          return (
+            <Link
+              key={nav.href}
+              href={nav.href}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                isActive
+                  ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-900/40'
+                  : 'bg-gray-900 text-gray-400 hover:text-white hover:bg-gray-800 border border-gray-800'
+              }`}
+            >
+              <nav.icon className="w-4 h-4" />
+              {nav.label}
+            </Link>
+          );
+        })}
+      </div>
+
+      <div>{children}</div>
+    </div>
+  );
+}
