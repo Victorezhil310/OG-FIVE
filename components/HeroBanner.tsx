@@ -7,6 +7,7 @@ import { Star, Play, Bookmark, Check, Info } from 'lucide-react';
 import { MediaItem } from '@/lib/types';
 import { getImageUrl } from '@/lib/tmdb';
 import { useStore } from '@/lib/store';
+import PlayableVideoModal from './PlayableVideoModal';
 
 interface HeroBannerProps {
   item: MediaItem;
@@ -108,33 +109,14 @@ export default function HeroBanner({ item }: HeroBannerProps) {
         </div>
       </div>
 
-      {/* Trailer Modal */}
+      {/* Trailer Modal with Dynamic Search Embed */}
       {showTrailerModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 max-w-3xl w-full relative">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-white">{title} - Official Trailer</h3>
-              <button
-                onClick={() => setShowTrailerModal(false)}
-                className="text-gray-400 hover:text-white font-bold text-xl px-2"
-              >
-                &times;
-              </button>
-            </div>
-            <div className="aspect-video w-full rounded-xl overflow-hidden bg-black flex items-center justify-center">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/YoHD9XEInc0?autoplay=1`}
-                title="Trailer"
-                className="w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-            <p className="text-xs text-gray-500 mt-3 text-center">
-              Official trailer provided for promotional & discovery purposes via YouTube.
-            </p>
-          </div>
-        </div>
+        <PlayableVideoModal
+          isOpen={showTrailerModal}
+          onClose={() => setShowTrailerModal(false)}
+          title={`${title} - Official Trailer`}
+          searchQuery={`${title} ${mediaType} official trailer`}
+        />
       )}
     </div>
   );

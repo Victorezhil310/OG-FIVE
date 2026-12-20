@@ -18,7 +18,7 @@ export default function EpisodeGuide({ seriesTitle, seasons }: EpisodeGuideProps
   );
   const [selectedEpisode, setSelectedEpisode] = useState<{
     title: string;
-    videoKey: string;
+    searchQuery: string;
   } | null>(null);
 
   const currentSeason = seasons.find((s) => s.season_number === activeSeasonNumber) || seasons[0];
@@ -114,7 +114,7 @@ export default function EpisodeGuide({ seriesTitle, seasons }: EpisodeGuideProps
               onClick={() =>
                 setSelectedEpisode({
                   title: `${seriesTitle} - S${ep.season_number}E${ep.episode_number}: ${ep.name}`,
-                  videoKey: 'YoHD9XEInc0',
+                  searchQuery: `${seriesTitle} season ${ep.season_number} episode ${ep.episode_number} ${ep.name} clip`,
                 })
               }
               className="shrink-0 bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow flex items-center gap-1.5 self-end sm:self-center"
@@ -131,7 +131,7 @@ export default function EpisodeGuide({ seriesTitle, seasons }: EpisodeGuideProps
           isOpen={Boolean(selectedEpisode)}
           onClose={() => setSelectedEpisode(null)}
           title={selectedEpisode.title}
-          videoKey={selectedEpisode.videoKey}
+          searchQuery={selectedEpisode.searchQuery}
         />
       )}
     </div>

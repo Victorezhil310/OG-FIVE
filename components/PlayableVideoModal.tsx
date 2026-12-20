@@ -1,13 +1,14 @@
 'use client';
 
 import React from 'react';
-import { X, ShieldCheck, Film, Play } from 'lucide-react';
+import { X, ShieldCheck, Play } from 'lucide-react';
 
 interface PlayableVideoModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
   videoKey?: string;
+  searchQuery?: string;
   videoUrl?: string;
 }
 
@@ -15,10 +16,22 @@ export default function PlayableVideoModal({
   isOpen,
   onClose,
   title,
-  videoKey = 'YoHD9XEInc0',
+  videoKey,
+  searchQuery,
   videoUrl,
 }: PlayableVideoModalProps) {
   if (!isOpen) return null;
+
+  // Build exact embed src
+  let embedSrc = '';
+  if (videoUrl) {
+    embedSrc = videoUrl;
+  } else if (videoKey) {
+    embedSrc = `https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&modestbranding=1&rel=0`;
+  } else {
+    const q = searchQuery || `${title} official trailer`;
+    embedSrc = `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(q)}&autoplay=1`;
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
@@ -54,7 +67,7 @@ export default function PlayableVideoModal({
             />
           ) : (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${videoKey}?autoplay=1&modestbranding=1&rel=0`}
+              src={embedSrc}
               title={title}
               className="w-full h-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

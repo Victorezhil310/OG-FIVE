@@ -53,7 +53,7 @@ export default async function DirectPlayPage({
       <div className="space-y-3">
         <div className="aspect-video w-full rounded-2xl overflow-hidden bg-black border-2 border-red-600/30 shadow-2xl relative">
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${trailerKey}?autoplay=1&modestbranding=1`}
+            src={media.trailers?.[0]?.key ? `https://www.youtube-nocookie.com/embed/${media.trailers[0].key}?autoplay=1&modestbranding=1` : `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(title + ' official trailer')}&autoplay=1`}
             title={`${title} Player`}
             className="w-full h-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

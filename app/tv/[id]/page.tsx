@@ -157,7 +157,7 @@ export default async function TVDetailsPage({
             </h2>
             <div className="aspect-video w-full rounded-2xl overflow-hidden bg-black border border-gray-800">
               <iframe
-                src={`https://www.youtube-nocookie.com/embed/${trailerKey}`}
+                src={series.trailers?.[0]?.key ? `https://www.youtube-nocookie.com/embed/${series.trailers[0].key}?autoplay=0` : `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent((series.name || '') + ' tv show trailer')}`}
                 title={`${series.name} Trailer`}
                 className="w-full h-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
