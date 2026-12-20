@@ -4,7 +4,7 @@ OGI is an independent, production-ready, responsive entertainment discovery appl
 
 ## 🌟 Key Features
 
-1. **Universal Device Support**: Fully responsive across Android, iOS, tablets, iPads, Windows, macOS, and Linux desktops with mobile-first layout, bottom navigation drawer, and desktop sidebar navigation. Progressive Web App (PWA) manifest enabled.
+1. **Universal Device Support**: Fully responsive across Android, iOS, tablets, iPads, Windows, macOS, and Linux desktops with mobile-first layout, bottom navigation drawer, and desktop sidebar navigation. Progressive Web App (PWA) manifest enabled (Package: `com.ogfive.entertainment`).
 2. **Cinematic Dark Theme**: Black (`#0a0b0f`) & deep charcoal theme with gold/amber and red accents, poster card hover scale animations, hero backdrop carousels, glassmorphism headers, and skeleton loaders.
 3. **TMDB API Integration**: Server-side proxy (`/api/tmdb/[...path]`) that shields TMDB credentials, supports live key configuration and testing directly from the Admin Dashboard, and falls back to curated sample data if unconfigured.
 4. **Complete Discovery Catalog**:

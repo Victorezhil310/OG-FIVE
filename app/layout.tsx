@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://og-five-five.vercel.app'),
   title: 'OG FIVE - Premium Movies & TV Series Discovery Platform',
   description: 'OG FIVE is an independent entertainment discovery platform for movies, TV series, ratings, cast, and trailers.',
-  keywords: ['og five', 'movies', 'tv series', 'entertainment discovery', 'trailers', 'tmdb', 'tvmaze', 'com.ogfive.app'],
+  keywords: ['og five', 'movies', 'tv series', 'entertainment discovery', 'trailers', 'tmdb', 'tvmaze', 'com.ogfive.entertainment'],
   openGraph: {
     title: 'OG FIVE - Premium Movies & TV Series Discovery Platform',
     description: 'Explore trending movies, top-rated TV series, cast information, and official trailers on OG FIVE.',

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'OG FIVE - Premium Movies & TV Series Discovery',
     short_name: 'OG FIVE',
-    description: 'Independent Movies & TV Series Discovery Platform (Package: com.ogfive.app)',
+    description: 'Independent Movies & TV Series Discovery Platform (Package: com.ogfive.entertainment)',
     start_url: '/',
     display: 'standalone',
     background_color: '#0a0b0f',
@@ -25,8 +25,8 @@ export default function manifest(): MetadataRoute.Manifest {
     related_applications: [
       {
         platform: 'play',
-        url: 'https://play.google.com/store/apps/details?id=com.ogfive.app',
-        id: 'com.ogfive.app',
+        url: 'https://play.google.com/store/apps/details?id=com.ogfive.entertainment',
+        id: 'com.ogfive.entertainment',
       },
     ],
   };

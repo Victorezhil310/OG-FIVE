@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
           <div>
             <h1 className="text-2xl font-extrabold text-white">Privacy Policy & Data Safety</h1>
             <p className="text-xs text-gray-400 mt-0.5">
-              Google Play Data Safety Disclosures & Privacy Protections (Package: com.ogfive.app)
+              Google Play Data Safety Disclosures & Privacy Protections (Package: com.ogfive.entertainment)
             </p>
           </div>
         </div>
